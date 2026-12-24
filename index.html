@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARIA´S PAPELARIA — Gerador de Documentos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="app-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">Papelaria &amp; Serviços</span>
+        <h1>MARIA´S PAPELARIA</h1>
+      </div>
+
+      <nav class="doc-tabs" aria-label="Modelos de documentos">
+        <button type="button" class="tab-btn active" data-doc="contrato">
+          Contrato de Compra e Venda
+        </button>
+        <button type="button" class="tab-btn" data-doc="curriculo">
+          Currículo
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- PAINEL DE FORMULÁRIOS -->
+    <section class="form-panel no-print">
+      <div class="panel-actions">
+        <button type="button" id="btnPrint" class="btn btn-primary">
+          Gerar PDF / Imprimir
+        </button>
+        <button type="button" id="btnClear" class="btn btn-secondary">
+          Limpar campos
+        </button>
+      </div>
+
+      <!-- FORMULÁRIO: CONTRATO DE COMPRA E VENDA -->
+      <form id="form-contrato" class="doc-form active">
+        <h2>Dados do Contrato</h2>
+
+        <fieldset>
+          <legend>Título (opcional)</legend>
+          <label>Complemento do título
+            <input type="text" data-bind="c-titulo-extra" placeholder="Ex: DE MOTOR USADO (ou deixe vazio)" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vendedor</legend>
+          <label>Nome completo
+            <input type="text" data-bind="c-vendedor-nome" placeholder="Ex: Dailson C. Maia" />
+          </label>
+          <div class="row-2">
+            <label>CPF
+              <input type="text" data-bind="c-vendedor-cpf" placeholder="000.000.000-00" />
+            </label>
+            <label>RG
+              <input type="text" data-bind="c-vendedor-rg" placeholder="0000000" />
+            </label>
+          </div>
+          <label>Endereço completo
+            <input type="text" data-bind="c-vendedor-end" placeholder="Ex: BR-210, KM 17" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Comprador</legend>
+          <label>Nome completo
+            <input type="text" data-bind="c-comprador-nome" placeholder="Ex: Dailson C. Maia" />
+          </label>
+          <div class="row-2">
+            <label>CPF
+              <input type="text" data-bind="c-comprador-cpf" placeholder="000.000.000-00" />
+            </label>
+            <label>RG
+              <input type="text" data-bind="c-comprador-rg" placeholder="0000000" />
+            </label>
+          </div>
+          <label>Endereço completo
+            <input type="text" data-bind="c-comprador-end" placeholder="Ex: Rio Baca Ipixuna, Gurupá" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Objeto, Valor e Local</legend>
+          <label>Descrição do bem/objeto
+            <textarea rows="3" data-bind="c-objeto"
+              placeholder="Ex: um motor usado, da marca Yamaha, modelo 15, em perfeito estado de conservação"></textarea>
+          </label>
+          <label>Número de série / identificação (opcional)
+            <input type="text" data-bind="c-serie" placeholder="Deixe vazio para imprimir linha em branco" />
+          </label>
+          <div class="row-2">
+            <label>Valor (R$)
+              <input type="text" data-bind="c-valor" placeholder="Ex: R$ 3.000,00 (três mil reais)" />
+            </label>
+            <label>Forma de pagamento
+              <input type="text" data-bind="c-pagamento" placeholder="Ex: em dinheiro, na data da negociação" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label>Local (opcional)
+              <input type="text" data-bind="c-local" placeholder="Deixe vazio para linha em branco" />
+            </label>
+            <label>Data
+              <input type="text" data-bind="c-data" id="inputContratoData" />
+            </label>
+          </div>
+        </fieldset>
+      </form>
+
+      <!-- FORMULÁRIO: CURRÍCULO -->
+      <form id="form-curriculo" class="doc-form">
+        <h2>Dados do Currículo</h2>
+
+        <fieldset>
+          <legend>Dados Pessoais &amp; Foto</legend>
+          <label>Nome completo
+            <input type="text" data-bind="cv-nome" placeholder="Ex: Dailson C. Maia" />
+          </label>
+          <label>Telefone
+            <input type="text" data-bind="cv-telefone" placeholder="(96) 991632599" />
+          </label>
+          <label>E-mail
+            <input type="email" data-bind="cv-email" placeholder="email@gmail.com" />
+          </label>
+          <label>Endereço / Cidade
+            <input type="text" data-bind="cv-endereco" placeholder="Ex: BR 210, KM 17" />
+          </label>
+          <label>Foto 3x4 (opcional)
+            <input type="file" id="cvPhotoInput" accept="image/*" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Seções do Currículo</legend>
+          <label>Objetivo Profissional
+            <textarea rows="3" data-bind="cv-objetivo"
+              placeholder="Ex: Atuar no mercado de trabalho, colocando em prática minhas experiências e habilidades, contribuindo para o desenvolvimento da empresa e buscando crescimento profissional."></textarea>
+          </label>
+          <label>Experiência Profissional
+            <textarea rows="5" data-bind="cv-experiencia"
+              placeholder="Ex:&#10;Rumos Engenharia Ambiental&#10;Funções exercidas: ...&#10;&#10;Tigre Noturno&#10;Cargo: Vigilante noturno&#10;Tempo de experiência: 2 anos e 8 meses."></textarea>
+          </label>
+          <label>Formação Escolar
+            <textarea rows="2" data-bind="cv-formacao" placeholder="Ex: Ensino Médio incompleto."></textarea>
+          </label>
+          <label>Conhecimentos e Habilidades
+            <textarea rows="4" data-bind="cv-habilidades"
+              placeholder="Ex:&#10;• Experiência com computadores e notebooks.&#10;• Experiência em atendimento ao público."></textarea>
+          </label>
+          <label>Informações Adicionais
+            <textarea rows="2" data-bind="cv-adicionais"
+              placeholder="Ex: Disponibilidade para oportunidades profissionais."></textarea>
+          </label>
+        </fieldset>
+      </form>
+    </section>
+
+    <!-- PRÉ-VISUALIZAÇÃO DO DOCUMENTO (FOLHA A4) -->
+    <section class="preview-panel">
+      <!-- MODELO: CONTRATO -->
+      <article id="preview-contrato" class="a4-sheet contract-sheet active">
+        <h2 class="contract-title">
+          CONTRATO PARTICULAR DE COMPRA E VENDA
+          <span class="fill" data-target="c-titulo-extra" data-default=""></span>
+        </h2>
+
+        <p>Pelo presente instrumento particular, as partes abaixo identificadas:</p>
+
+        <p>
+          <strong>VENDEDOR:</strong>
+          <span class="fill" data-target="c-vendedor-nome" data-default="[Nome do Vendedor]"></span>,
+          inscrito no CPF nº
+          <span class="fill" data-target="c-vendedor-cpf" data-default="[000.000.000-00]"></span>,
+          portador do RG nº
+          <span class="fill" data-target="c-vendedor-rg" data-default="[0000000]"></span>,
+          residente e domiciliado na
+          <span class="fill" data-target="c-vendedor-end" data-default="[Endereço do Vendedor]"></span>.
+        </p>
+
+        <p>
+          <strong>COMPRADOR:</strong>
+          <span class="fill" data-target="c-comprador-nome" data-default="[Nome do Comprador]"></span>,
+          inscrito no CPF nº
+          <span class="fill" data-target="c-comprador-cpf" data-default="[000.000.000-00]"></span>,
+          portador do RG nº
+          <span class="fill" data-target="c-comprador-rg" data-default="[0000000]"></span>,
+          residente e domiciliado em
+          <span class="fill" data-target="c-comprador-end" data-default="[Endereço do Comprador]"></span>.
+        </p>
+
+        <p>
+          Têm entre si justo e acordado o presente Contrato Particular de Compra e Venda, mediante as seguintes
+          cláusulas:
+        </p>
+
+        <div class="clause">
+          <h3>CLÁUSULA 1ª – DO OBJETO</h3>
+          <p>
+            O presente contrato tem como objeto a compra e venda de
+            <span class="fill pre-line" data-target="c-objeto" data-default="[descrição do bem/objeto]"></span>,
+            conforme declarado pelas partes.<br />
+            Número de série/identificação:
+            <span class="fill" data-target="c-serie"
+              data-default="____________________________________________"></span>.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>CLÁUSULA 2ª – DO VALOR E FORMA DE PAGAMENTO</h3>
+          <p>
+            O valor acordado pela venda do referido bem é de
+            <span class="fill" data-target="c-valor" data-default="[R$ 0,00]"></span>,
+            quantia paga pelo COMPRADOR ao VENDEDOR
+            <span class="fill" data-target="c-pagamento" data-default="[forma de pagamento]"></span>.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>CLÁUSULA 3ª – DA ENTREGA E RECEBIMENTO</h3>
+          <p>
+            O VENDEDOR declara que entregou o bem ao COMPRADOR, que, por sua vez, declara ter recebido o bem e estar
+            ciente de seu estado de conservação.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>CLÁUSULA 4ª – DA DECLARAÇÃO DE VENDA</h3>
+          <p>
+            O VENDEDOR declara, sob sua responsabilidade, que é legítimo proprietário do bem objeto deste contrato,
+            possuindo autorização para realizar sua venda, e que o bem não possui impedimentos conhecidos que
+            impossibilitem a negociação.
+          </p>
+        </div>
+
+        <div class="clause">
+          <h3>CLÁUSULA 5ª – DA DATA DA NEGOCIAÇÃO</h3>
+          <p>
+            As partes declaram que a negociação foi realizada em
+            <span class="fill" data-target="c-data" data-default="[data]"></span>,
+            estando de acordo com todas as condições estabelecidas neste documento.
+          </p>
+        </div>
+
+        <p>
+          E, por estarem justas e contratadas, assinam o presente instrumento em duas vias de igual teor.
+        </p>
+
+        <p class="local-date">
+          Local: <span class="fill" data-target="c-local"
+            data-default="________________________________________"></span><br />
+          Data: <span class="fill" data-target="c-data" data-default="[data]"></span>.
+        </p>
+
+        <div class="signatures-main">
+          <div class="sig-block">
+            <div class="sig-rule"></div>
+            <p>VENDEDOR: <span class="fill" data-target="c-vendedor-nome" data-default=""></span></p>
+          </div>
+          <div class="sig-block">
+            <div class="sig-rule"></div>
+            <p>COMPRADOR: <span class="fill" data-target="c-comprador-nome" data-default=""></span></p>
+          </div>
+        </div>
+
+        <div class="signatures-witnesses">
+          <div class="witness-block">
+            <div class="sig-rule"></div>
+            <p class="witness-title">1ª TESTEMUNHA (opcional)</p>
+            <p>Nome: ____________________________________</p>
+            <p>CPF: _____________________________________</p>
+          </div>
+          <div class="witness-block">
+            <div class="sig-rule"></div>
+            <p class="witness-title">2ª TESTEMUNHA (opcional)</p>
+            <p>Nome: ____________________________________</p>
+            <p>CPF: _____________________________________</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODELO: CURRÍCULO -->
+      <article id="preview-curriculo" class="a4-sheet cv-sheet">
+        <header class="cv-top">
+          <div class="cv-top-info">
+            <h2 class="cv-name"><span class="fill uppercase" data-target="cv-nome"
+                data-default="SEU NOME COMPLETO"></span></h2>
+            <ul class="cv-contact-list">
+              <li>Telefone: <span class="fill" data-target="cv-telefone" data-default="(00) 00000-0000"></span></li>
+              <li>E-mail: <span class="fill" data-target="cv-email" data-default="email@exemplo.com"></span></li>
+              <li>Endereço: <span class="fill" data-target="cv-endereco" data-default="Seu endereço"></span></li>
+            </ul>
+          </div>
+          <div class="cv-photo-box" id="cvPhotoBox" style="display: none;">
+            <img id="cvPhotoPreview" alt="Foto 3x4" />
+          </div>
+        </header>
+
+        <hr class="cv-divider" />
+
+        <section class="cv-section">
+          <h3>OBJETIVO PROFISSIONAL</h3>
+          <p class="fill pre-line" data-target="cv-objetivo"
+            data-default="Atuar no mercado de trabalho, colocando em prática minhas experiências e habilidades, contribuindo para o desenvolvimento da empresa e buscando crescimento profissional.">
+          </p>
+        </section>
+
+        <section class="cv-section">
+          <h3>EXPERIÊNCIA PROFISSIONAL</h3>
+          <p class="fill pre-line" data-target="cv-experiencia"
+            data-default="Informe aqui suas experiências anteriores."></p>
+        </section>
+
+        <section class="cv-section">
+          <h3>FORMAÇÃO ESCOLAR</h3>
+          <p class="fill pre-line" data-target="cv-formacao" data-default="Informe aqui sua escolaridade."></p>
+        </section>
+
+        <section class="cv-section">
+          <h3>CONHECIMENTOS E HABILIDADES</h3>
+          <p class="fill pre-line" data-target="cv-habilidades"
+            data-default="• Liste seus conhecimentos e habilidades."></p>
+        </section>
+
+        <section class="cv-section">
+          <h3>INFORMAÇÕES ADICIONAIS</h3>
+          <p class="fill pre-line" data-target="cv-adicionais"
+            data-default="Disponibilidade para oportunidades profissionais."></p>
+        </section>
+
+        <footer class="cv-footer-sig">
+          <div class="cv-dotted-line"></div>
+          <strong class="fill uppercase" data-target="cv-nome" data-default="SEU NOME COMPLETO"></strong>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
